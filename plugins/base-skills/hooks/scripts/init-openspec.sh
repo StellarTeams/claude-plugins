@@ -58,8 +58,13 @@ upgrade_openspec_profile() {
 # has the config but none of the skills/commands, and `openspec update` then
 # exits 0 with "No configured tools found" and regenerates nothing, leaving the
 # /opsx:* commands permanently missing. Detect that state and re-init instead.
+# Look for the generated files, not their directories: the directories can
+# outlive their contents (emptied by a cleanup, an interrupted init, ...), and
+# the CLI treats empty ones as "no tools" just the same. Any single generated
+# file is enough for `openspec update` to regenerate the rest.
 claude_tools_present() {
-  [ -d ".claude/commands/opsx" ] || [ -n "$(find .claude/skills -maxdepth 1 -name 'openspec-*' -print -quit 2>/dev/null)" ]
+  [ -n "$(find .claude/commands/opsx -maxdepth 1 -type f -name '*.md' -print -quit 2>/dev/null)" ] ||
+    [ -n "$(find .claude/skills -mindepth 2 -maxdepth 2 -type f -path '*/openspec-*/SKILL.md' -print -quit 2>/dev/null)" ]
 }
 
 # Run an OpenSpec command via the global binary if present, else via npx.
