@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 
 
 
+## [v26.10.31] - 2026-11-01
+### :bug: Bug Fixes
+- [`90ec3a4`](https://github.com/StellarTeams/claude-plugins/commit/90ec3a4cf2950d6c17fe24229854e6dfc302b140) - re-init openspec when generated dirs exist but are empty *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+### :memo: Documentation Changes
+- [`6bac854`](https://github.com/StellarTeams/claude-plugins/commit/6bac85430364fd3b082e873b7475f38e4a26742a) - update CHANGELOG.md for v26.08.31 [skip ci] *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+
 ## [v26.08.31] - 2026-09-01
 ### :bug: Bug Fixes
 - [`2613d15`](https://github.com/StellarTeams/claude-plugins/commit/2613d15b3c1e21777706a2ba0b10e3c464cec94f) - drop context7 hard dependency that silently disabled base-skills *(commit by [@creativearmenia](https://github.com/creativearmenia))*
@@ -78,3 +86,4 @@ All notable changes to this project will be documented in this file.
 [v26.06.30]: https://github.com/StellarTeams/claude-plugins/compare/bc32bfec27e92d9081f970d3bf4decd63b8740e9...v26.06.30
 [v26.07.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.06.30...v26.07.31
 [v26.08.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.07.31...v26.08.31
+[v26.10.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.08.31...v26.10.31
