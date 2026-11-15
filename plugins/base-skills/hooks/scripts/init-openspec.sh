@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# The OpenSpec-generated /opsx:* commands (and `openspec status/instructions/...`)
+# The OpenSpec-generated openspec-* skills (and `openspec status/instructions/...`)
 # call the bare `openspec` binary. If it isn't on PATH they fail with exit 127.
 # Ensure a real `openspec` is resolvable (one-time global install), so every
 # downstream skill and generated command works regardless of where it runs.
@@ -53,18 +53,22 @@ upgrade_openspec_profile() {
 
 # Does this project actually have the generated Claude Code integration?
 # OpenSpec records nothing about configured tools in openspec/config.yaml — the
-# CLI infers them from the generated files themselves, which its own init adds
-# to .gitignore. So a fresh clone of a project that committed openspec/config.yaml
-# has the config but none of the skills/commands, and `openspec update` then
-# exits 0 with "No configured tools found" and regenerates nothing, leaving the
-# /opsx:* commands permanently missing. Detect that state and re-init instead.
+# CLI infers them from the generated files themselves, which projects commonly
+# gitignore. So a fresh clone of a project that committed openspec/config.yaml
+# has the config but none of the skills, and `openspec update` then exits 0
+# with "No configured tools found" and regenerates nothing, leaving the
+# openspec-* skills permanently missing. Detect that state and re-init instead.
 # Look for the generated files, not their directories: the directories can
 # outlive their contents (emptied by a cleanup, an interrupted init, ...), and
 # the CLI treats empty ones as "no tools" just the same. Any single generated
 # file is enough for `openspec update` to regenerate the rest.
+# Since OpenSpec 2.0 the skills live in .agents/skills/ and .claude/skills/openspec-*
+# are symlinks to them, so follow links (-L) — a dangling link is not a match.
+# The pre-2.0 .claude/commands/opsx check stays so a not-yet-migrated project
+# takes the `update` path below, which migrates it to the 2.0 layout.
 claude_tools_present() {
   [ -n "$(find .claude/commands/opsx -maxdepth 1 -type f -name '*.md' -print -quit 2>/dev/null)" ] ||
-    [ -n "$(find .claude/skills -mindepth 2 -maxdepth 2 -type f -path '*/openspec-*/SKILL.md' -print -quit 2>/dev/null)" ]
+    [ -n "$(find -L .claude/skills -mindepth 2 -maxdepth 2 -type f -path '*/openspec-*/SKILL.md' -print -quit 2>/dev/null)" ]
 }
 
 # Run an OpenSpec command via the global binary if present, else via npx.
@@ -84,17 +88,17 @@ if [ ! -f "openspec/config.yaml" ] || ! claude_tools_present; then
   # Keep init's own banner off stdout — this hook's stdout must be the JSON
   # object below and nothing else, or Claude Code cannot parse it.
   if run_openspec init --tools claude >/dev/null 2>&1; then
-    echo '{"additionalContext": "OpenSpec initialized successfully. Skills and commands are ready in .claude/. Restart Claude Code if slash commands are not yet visible."}'
+    echo '{"additionalContext": "OpenSpec initialized successfully. The openspec-* skills (e.g. /openspec-propose) are ready in .claude/skills/. Restart Claude Code if they are not yet visible."}'
   else
     echo '{"additionalContext": "⚠️ OpenSpec init failed. Run `npx @fission-ai/openspec init --tools claude` manually to set it up."}'
   fi
 else
   # Already initialized — still make sure the bare `openspec` command resolves
-  # so the generated /opsx:* commands do not fail with exit 127.
+  # so the generated openspec-* skills do not fail with exit 127.
   if ! ensure_openspec_cli; then
-    echo '{"additionalContext": "⚠️ OpenSpec is set up but the `openspec` binary is not on PATH and could not be installed globally. The /opsx:* commands may fail with exit 127 — install it with `npm i -g @fission-ai/openspec`."}'
+    echo '{"additionalContext": "⚠️ OpenSpec is set up but the `openspec` binary is not on PATH and could not be installed globally. The openspec-* skills may fail with exit 127 — install it with `npm i -g @fission-ai/openspec`."}'
   fi
-  # Keep this project's generated .claude skills/commands in sync with the CLI.
+  # Keep this project's generated openspec-* skills in sync with the CLI.
   # `openspec update` is a no-op when files are already up to date, and the CLI
   # update above is throttled globally, so this is what carries a new CLI
   # version into each project's instruction files.

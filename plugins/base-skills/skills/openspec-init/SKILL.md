@@ -5,7 +5,7 @@ user-invocable: true
 allowed-tools: Bash(which:*), Bash(openspec:*), Bash(npx --yes @fission-ai/openspec@latest:*)
 ---
 
-Set up OpenSpec in the current project so you can use spec-driven development with `/opsx:propose` and related commands.
+Set up OpenSpec in the current project so you can use spec-driven development with `/openspec-propose` and related skills.
 
 **Steps**
 
@@ -32,6 +32,6 @@ Set up OpenSpec in the current project so you can use spec-driven development wi
    (Add `--force` if the user confirmed overwrite.)
 
 5. Confirm success and remind the user:
-   - Skills and commands are now available in `.claude/`
-   - Restart Claude Code if slash commands like `/opsx:propose` are not yet visible
-   - Start a change with `/opsx:propose "your idea"`
+   - The `openspec-*` skills are now in `.agents/skills/`, linked into `.claude/skills/`
+   - Restart Claude Code if skills like `/openspec-propose` are not yet visible
+   - Start a change with `/openspec-propose "your idea"`

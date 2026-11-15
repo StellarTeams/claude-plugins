@@ -7,7 +7,7 @@ Git workflow and spec-driven development tools for Claude Code.
 | Skill | Trigger | Description |
 |-------|---------|-------------|
 | **commit-message** | Ask Claude to commit | Analyzes staged git diff and proposes a `<type>:` prefixed commit message |
-| **spec** | `/spec <idea>` | Creates a git worktree from your idea, researches the change in plan mode for your approval, then hands off to `/opsx:propose` |
+| **spec** | `/spec <idea>` | Creates a git worktree from your idea, researches the change in plan mode for your approval, then hands off to `/openspec-propose` |
 | **openspec-init** | `/openspec-init` | Manually initialize or re-initialize OpenSpec in the current project |
 | **coding-guidelines** | Loaded by `/spec`, or on request | Behavioral guidelines that curb common LLM coding mistakes — surgical changes, simplicity, verifiable success criteria |
 
@@ -16,7 +16,7 @@ Git workflow and spec-driven development tools for Claude Code.
 This plugin ships automation that runs without any manual setup:
 
 **SessionStart**
-- **OpenSpec auto-init** — when you start a session in a project without OpenSpec, runs `openspec init --tools claude` for you. Creates `openspec/config.yaml` and the `/opsx:*` slash commands in `.claude/`.
+- **OpenSpec auto-init** — when you start a session in a project without OpenSpec, runs `openspec init --tools claude` for you. Creates `openspec/config.yaml` and the `openspec-*` skills (e.g. `/openspec-propose`) in `.agents/skills/`, linked into `.claude/skills/`. In an already-initialized project it runs `openspec update` instead, which also migrates pre-2.0 `/opsx:*` command setups.
 - **Commit convention** — injects the `<type>:` commit-message convention into context so commits follow it even when the skill isn't explicitly invoked.
 
 **PreToolUse**
@@ -38,7 +38,7 @@ This plugin ships automation that runs without any manual setup:
 
 | Dependency | How it's handled |
 |-----------|-----------------|
-| **@fission-ai/openspec** | Auto-run via `npx` (or global install) — no manual setup needed; provides the `/opsx:*` commands |
+| **@fission-ai/openspec** | Auto-run via `npx` (or global install) — no manual setup needed; provides the `openspec-*` skills (2.0+; the old `/opsx:*` commands are gone) |
 
 **context7** is recommended but *not* required. The `coding-guidelines` skill suggests reaching for it to fetch up-to-date library docs, but no skill or hook here calls it. Install it separately if you want it:
 
@@ -69,10 +69,10 @@ Adds login/logout endpoints and token refresh flow to support stateless auth.
 
 This runs the full spec flow:
 
-1. Creates a worktree at `../my-repo-add-stripe-payment-support` on a new branch, leaving your current working tree untouched.
+1. Creates a worktree at `../worktrees/my-repo-add-stripe-payment-support` on a new branch, leaving your current working tree untouched. All worktrees go in one shared, flat `worktrees/` folder next to your projects, named `<project>-<branch>`. Remove them with `git worktree remove <path>`, not by deleting the folder, so git's worktree record is cleaned up too.
 2. Initializes OpenSpec in the worktree if it isn't already.
 3. **Enters plan mode** to research the change against the codebase, then presents a plan for you to **review and approve**.
-4. Feeds the approved plan to `/opsx:propose`, which authors `proposal.md`, `design.md`, and `tasks.md`.
+4. Feeds the approved plan to `/openspec-propose`, which authors `proposal.md`, `design.md`, and `tasks.md`.
 5. Offers to open the worktree in WebStorm or Zed.
 
 ### Re-initialize OpenSpec

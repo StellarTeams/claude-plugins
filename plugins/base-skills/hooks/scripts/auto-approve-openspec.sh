@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # PreToolUse auto-approval for OpenSpec CLI calls. The OpenSpec-generated
-# /opsx:* commands run `openspec ...` (and the spec workflow uses
+# openspec-* skills run `openspec ...` (and the spec workflow uses
 # `npx ... @fission-ai/openspec`), which otherwise prompts for approval on
 # every step. This auto-approves those calls so the spec/propose flow runs
 # uninterrupted. Ships with the plugin, so every project that installs it
