@@ -6,7 +6,7 @@ Git workflow and spec-driven development tools for Claude Code.
 
 | Skill | Trigger | Description |
 |-------|---------|-------------|
-| **commit-message** | Ask Claude to commit | Analyzes staged git diff and proposes a `<type>:` prefixed commit message |
+| **commit-message** | Ask Claude to commit | Analyzes staged git diff and proposes a `<type>:` prefixed commit message. In OpenSpec projects it first offers to archive any change the commit touches or whose tasks are all ticked — in the same commit, as a separate one, or not yet |
 | **spec** | `/spec <idea>` | Creates a git worktree from your idea, researches the change in plan mode for your approval, then hands off to `/openspec-propose` |
 | **openspec-init** | `/openspec-init` | Manually initialize or re-initialize OpenSpec in the current project |
 | **coding-guidelines** | Loaded by `/spec`, or on request | Behavioral guidelines that curb common LLM coding mistakes — surgical changes, simplicity, verifiable success criteria |
@@ -20,7 +20,7 @@ This plugin ships automation that runs without any manual setup:
 - **Commit convention** — injects the `<type>:` commit-message convention into context so commits follow it even when the skill isn't explicitly invoked.
 
 **PreToolUse**
-- **guard-git** — intercepts any automatic `git push` and turns it into an explicit confirmation prompt, keeping a human in the loop before anything leaves the machine. `git commit` is left to the behavioral commit-convention instruction (propose the message, wait for approval), so user-requested commits run without friction.
+- **guard-git** — intercepts any automatic `git push` and turns it into an explicit confirmation prompt, keeping a human in the loop before anything leaves the machine. The prompt also lists OpenSpec changes that aren't archived yet (with task progress), as a last reminder before finished work is pushed without its spec update. `git commit` is left to the behavioral commit-convention instruction (propose the message, wait for approval), so user-requested commits run without friction.
 - **auto-approve-openspec** — auto-approves pure `openspec` / `npx @fission-ai/openspec` calls so the spec/propose flow runs uninterrupted.
 - **auto-approve-pkg** — auto-approves pure `pnpm` / `bun` calls (any subcommand) so the JS/TS inner loop runs without prompts. Commands that chain or embed others (`&&`, `|`, `$(…)`, …) are left to the normal prompt.
 - **auto-approve-bin** — auto-approves a command whose first token is a path into the project's `node_modules` (e.g. `./node_modules/.bin/tsc`, `node_modules/.bin/biome`). Bare names (`tsc`), wrappers (`npx tsc`), and chained/embedded commands are left to the normal prompt.

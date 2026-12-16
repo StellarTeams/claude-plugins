@@ -13,6 +13,7 @@ When creating any git commit in this repository, follow this commit-message conv
 - Use present tense; explain why, not just what.
 - Do NOT add trailers/footers: no Co-Authored-By, no Signed-off-by, no "Generated with Claude Code".
 - Propose the message and wait for user approval before committing.
+- If the project uses OpenSpec, first run `openspec list --json`: for each active change that this commit touches (files under `openspec/changes/<name>/`) or whose status is `complete`, ask whether to archive it — in this commit, as a separate commit, or not yet. The commit-message skill describes the full flow.
 EOF
 
 exit 0
