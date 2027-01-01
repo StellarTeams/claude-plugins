@@ -3,6 +3,20 @@ All notable changes to this project will be documented in this file.
 
 
 
+## [v26.12.31] - 2027-01-01
+### :sparkles: New Features
+- [`cecba44`](https://github.com/StellarTeams/claude-plugins/commit/cecba446fb23250d8dfeb36ee31164342e37544a) - offer to archive OpenSpec changes before commit and push *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+### :bug: Bug Fixes
+- [`bde1792`](https://github.com/StellarTeams/claude-plugins/commit/bde1792fb65c874bb28aa167802fc93f8e8bdb4c) - adapt base-skills to the OpenSpec 2.0 skills layout *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+### :memo: Documentation Changes
+- [`f359101`](https://github.com/StellarTeams/claude-plugins/commit/f3591016d67488897b7604abbbc7c9bfe98013bd) - update CHANGELOG.md for v26.10.31 [skip ci] *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+### :wrench: Chores
+- [`bdf4b64`](https://github.com/StellarTeams/claude-plugins/commit/bdf4b64a0310bad26c008bb6e417464e17777872) - ignore the generated openspec skill *(commit by [@creativearmenia](https://github.com/creativearmenia))*
+
+
 ## [v26.10.31] - 2026-11-01
 ### :bug: Bug Fixes
 - [`90ec3a4`](https://github.com/StellarTeams/claude-plugins/commit/90ec3a4cf2950d6c17fe24229854e6dfc302b140) - re-init openspec when generated dirs exist but are empty *(commit by [@creativearmenia](https://github.com/creativearmenia))*
@@ -87,3 +101,4 @@ All notable changes to this project will be documented in this file.
 [v26.07.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.06.30...v26.07.31
 [v26.08.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.07.31...v26.08.31
 [v26.10.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.08.31...v26.10.31
+[v26.12.31]: https://github.com/StellarTeams/claude-plugins/compare/v26.10.31...v26.12.31
